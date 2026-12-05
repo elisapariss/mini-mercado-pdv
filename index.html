@@ -1,391 +1,646 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mini Mercado - PDV</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado Mais | Frente de Caixa</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #eef1f5;
-  color: #222;
+:root {
+  --green:#087849;
+  --green2:#10a36b;
+  --dark:#10251f;
+  --bg:#eef2f0;
+  --white:#fff;
+  --muted:#82918b;
+  --line:#e1e8e4;
+  --red:#d94343;
+  --yellow:#f4b942;
 }
-
-header {
-  background: #126b45;
-  color: white;
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:#20332c;
+  font-family:Arial,Helvetica,sans-serif;
 }
-
-main {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 20px;
-  padding: 20px;
+button,input{font:inherit}
+button{cursor:pointer}
+.top{
+  background:var(--dark);color:white;padding:13px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
 }
-
-section {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #0001;
+.brand{font-size:21px;font-weight:900;letter-spacing:1px}
+.brand span{color:#55d69a}
+.top small{color:#b7c8c0}
+.status{background:#174c39;padding:8px 13px;border-radius:20px;font-size:12px}
+main{max-width:1450px;margin:auto;padding:18px}
+.screen{display:none}
+.screen.active{display:block}
+.panel{
+  background:white;border:1px solid var(--line);border-radius:13px;
+  box-shadow:0 3px 14px #10251f0b;
 }
-
-h2 { margin-top: 0; }
-
-input, button {
-  padding: 12px;
-  border-radius: 7px;
-  border: 1px solid #ccc;
-  font-size: 15px;
+.sale-layout{
+  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);
+  gap:16px;
 }
-
-input { width: 100%; margin-bottom: 10px; }
-
-button {
-  cursor: pointer;
-  border: none;
-  background: #168653;
-  color: white;
+.panel-head{
+  padding:17px 19px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
 }
-
-button:hover { opacity: .85; }
-
-.produtos {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+.panel-head h2{font-size:16px;margin:0}
+.muted{color:var(--muted);font-size:12px}
+.scan-area{padding:20px}
+.scan-area label{font-size:12px;font-weight:bold;color:#65756e}
+.scan-input{
+  display:flex;gap:9px;margin-top:8px
 }
-
-.produto {
-  border: 1px solid #ddd;
-  padding: 12px;
-  border-radius: 9px;
+input{
+  border:1px solid #ccd8d1;border-radius:8px;padding:13px;
+  outline:none;min-width:0;
 }
-
-.produto button {
-  width: 100%;
-  margin-top: 8px;
+input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #10a36b20}
+.scan-input input{width:100%;font-size:17px}
+.primary{
+  background:var(--green);color:white;border:0;border-radius:8px;
+  padding:12px 17px;font-weight:bold;
 }
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 15px;
+.secondary{
+  background:#eaf4ee;color:var(--green);border:0;
+  border-radius:8px;padding:11px 14px;font-weight:bold;
 }
-
-td, th {
-  padding: 10px 5px;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
+.danger{background:#fff0f0;color:var(--red);border:0;border-radius:8px;padding:11px 14px;font-weight:bold}
+.products-table{width:100%;border-collapse:collapse}
+.products-table th{
+  text-align:left;background:#f6f8f7;color:#75847c;
+  font-size:11px;text-transform:uppercase;padding:12px 15px;
 }
-
-.total {
-  font-size: 25px;
-  color: #126b45;
-  font-weight: bold;
-  margin: 20px 0;
+.products-table td{padding:13px 15px;border-bottom:1px solid #edf1ee;font-size:13px}
+.products-table tr:last-child td{border-bottom:0}
+.right{text-align:right!important}
+.center{text-align:center!important}
+.empty{text-align:center;padding:45px 10px;color:#89958f}
+.empty strong{display:block;color:#50645a;margin-bottom:7px}
+.total-box{padding:20px}
+.total-box .label{color:#74847c;font-size:12px}
+.total-number{font-size:36px;font-weight:900;color:var(--green);margin:8px 0}
+.summary-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.action-list{display:grid;gap:9px;margin-top:18px}
+.action-list button{width:100%;text-align:left;padding:13px}
+.action-list button span{float:right;opacity:.7}
+.keyboard{
+  margin-top:15px;padding:13px;background:#f6f8f7;border-radius:9px;
+  font-size:11px;color:#718077;line-height:2
 }
-
-.finalizar {
-  width: 100%;
-  background: #126b45;
-  font-size: 18px;
+kbd{
+  background:white;border:1px solid #d8e0db;border-radius:4px;
+  padding:3px 6px;color:#34463d;font-weight:bold;
 }
-
-.remover {
-  background: #d94343;
-  padding: 6px;
+.bottom{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:12px 20px;color:#718078;font-size:11px;
 }
-
-@media(max-width: 700px) {
-  main { grid-template-columns: 1fr; }
+.screen-title{margin:5px 0 18px}
+.screen-title h1{font-size:25px;margin:0 0 5px}
+.pay-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px}
+.pay-option{
+  border:2px solid var(--line);border-radius:10px;padding:18px;
+  background:white;text-align:left;color:#263a30;font-weight:bold;
+}
+.pay-option.selected{border-color:var(--green2);background:#effaf4}
+.pay-option b{display:block;font-size:23px;margin-bottom:9px}
+.pay-content{padding:22px}
+.big-value{font-size:32px;font-weight:900;color:var(--green);margin:9px 0 20px}
+.field{margin:15px 0}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px}
+.field input{width:100%;font-size:19px}
+.change{
+  background:#effaf4;border-radius:10px;padding:17px;margin:15px 0;
+}
+.change strong{font-size:27px;color:var(--green)}
+.finish-wrap{max-width:720px;margin:25px auto}
+.success{
+  text-align:center;padding:30px 20px 20px;
+}
+.check{
+  width:76px;height:76px;border-radius:50%;background:#e3f8ec;
+  color:var(--green);display:grid;place-items:center;
+  font-size:43px;margin:auto auto 15px;
+}
+.success h1{margin:0;font-size:26px}
+.success p{color:var(--muted)}
+.receipt{background:#fff;padding:25px;max-width:390px;margin:0 auto;border:1px dashed #b9c8bf}
+.receipt h3{text-align:center;margin:0}
+.receipt p{text-align:center;font-size:11px}
+.receipt hr{border:0;border-top:1px dashed #aaa;margin:14px 0}
+.receipt-line{display:flex;justify-content:space-between;font-size:12px;padding:5px 0}
+.finish-actions{display:flex;gap:10px;justify-content:center;margin:18px}
+.finish-actions button{min-width:140px}
+.modal-bg{
+  display:none;position:fixed;inset:0;background:#081a14b9;
+  z-index:5;align-items:center;justify-content:center;padding:15px;
+}
+.modal-bg.show{display:flex}
+.modal{
+  background:white;border-radius:13px;padding:23px;
+  width:min(450px,100%);
+}
+.modal h2{margin-top:0}
+.modal input{width:100%;margin:7px 0}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:15px}
+.catalog button{
+  border:1px solid var(--line);border-radius:9px;background:white;
+  color:#25382e;padding:12px;text-align:left;
+}
+.catalog button:hover{border-color:var(--green2);background:#effaf4}
+.catalog strong{display:block;margin-bottom:5px}
+.notice{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#17392c;color:white;padding:13px 20px;border-radius:9px;
+  display:none;z-index:9;box-shadow:0 5px 20px #0003;
+}
+.notice.show{display:block}
+@media(max-width:800px){
+  .sale-layout,.pay-layout{grid-template-columns:1fr}
+  main{padding:10px}
+  .catalog{grid-template-columns:repeat(2,1fr)}
+  .products-table th,.products-table td{padding:10px 7px;font-size:11px}
+  .total-number{font-size:30px}
+}
+@media print{
+  body *{visibility:hidden!important}
+  #receipt,#receipt *{visibility:visible!important}
+  #receipt{position:absolute;left:0;top:0;width:100%;border:0}
 }
 </style>
 </head>
-
 <body>
 
-<header>
-  <h2>🛒 MINI MERCADO</h2>
-  <strong>CAIXA 01</strong>
+<header class="top">
+  <div>
+    <div class="brand">MERCADO <span>MAIS</span></div>
+    <small> SISTEMA DE FRENTE DE CAIXA</small>
+  </div>
+  <div class="status">● CAIXA ABERTO · OPERADOR 01</div>
+  <div id="clock">00:00:00</div>
 </header>
 
 <main>
 
-<section>
-  <h2>📦 Produtos</h2>
+<!-- TELA 1: VENDA -->
+<section class="screen active" id="sale">
+  <div class="sale-layout">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>🛒 Registro de produtos</h2>
+        <span class="muted" id="saleNumber">VENDA Nº 0001</span>
+      </div>
 
-  <input id="busca" placeholder="Digite o nome ou código..."
-  oninput="filtrar()">
+      <div class="scan-area">
+        <label>LEITOR DE CÓDIGO DE BARRAS / DIGITE O CÓDIGO</label>
+        <div class="scan-input">
+          <input id="scan" placeholder="Passe ou digite o código e pressione ENTER" autocomplete="off">
+          <button class="primary" onclick="addByCode()">REGISTRAR</button>
+        </div>
+        <div class="muted" style="margin-top:8px">O leitor USB funciona como um teclado: basta escanear o produto.</div>
+      </div>
 
-  <div class="produtos" id="produtos"></div>
+      <div style="overflow-x:auto">
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th>Código</th><th>Descrição</th><th class="center">Qtd.</th>
+              <th class="right">Unitário</th><th class="right">Total</th>
+            </tr>
+          </thead>
+          <tbody id="items">
+            <tr><td colspan="5" class="empty">
+              <strong>Nenhum produto registrado</strong>
+              Aguardando leitura do primeiro item...
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
 
-  <h3>Cadastrar produto</h3>
-  <input id="nome" placeholder="Nome do produto">
-  <input id="preco" type="number" placeholder="Preço (R$)" step="0.01">
-  <input id="codigo" placeholder="Código do produto">
+      <div class="bottom">
+        <span id="itemCount">0 itens</span>
+        <span>VENDA EM ANDAMENTO</span>
+      </div>
+    </div>
 
-  <button onclick="cadastrar()">Cadastrar produto</button>
+    <div>
+      <div class="panel">
+        <div class="panel-head"><h2>Resumo da compra</h2><span>💳</span></div>
+        <div class="total-box">
+          <div class="label">TOTAL A PAGAR</div>
+          <div class="total-number" id="total">R$ 0,00</div>
+          <div class="summary-line"><span>Quantidade de itens</span><b id="qty">0</b></div>
+          <div class="summary-line"><span>Descontos</span><b>R$ 0,00</b></div>
+          <div class="summary-line"><span>Subtotal</span><b id="subtotal">R$ 0,00</b></div>
+          <div class="action-list">
+            <button class="primary" onclick="goPayment()">F4 · IR PARA PAGAMENTO <span>→</span></button>
+            <button class="secondary" onclick="openCatalog()">F2 · CONSULTAR PRODUTOS <span>⌕</span></button>
+            <button class="secondary" onclick="changeQuantity()">F8 · ALTERAR QUANTIDADE <span>＋</span></button>
+            <button class="danger" onclick="cancelSale()">F6 · CANCELAR VENDA <span>×</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="keyboard">
+        <b>ATALHOS DO OPERADOR</b><br>
+        <kbd>ENTER</kbd> Registrar produto<br>
+        <kbd>F2</kbd> Consultar produtos<br>
+        <kbd>F4</kbd> Pagamento<br>
+        <kbd>F6</kbd> Cancelar venda<br>
+        <kbd>F8</kbd> Quantidade<br>
+        <kbd>ESC</kbd> Fechar janela
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-  <h2>🧾 Caixa registradora</h2>
-
-  <input id="codigoCompra" placeholder="Código de barras / produto"
-  onkeydown="if(event.key==='Enter') adicionarCodigo()">
-
-  <button onclick="adicionarCodigo()">Adicionar código</button>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Produto</th>
-        <th>Qtd.</th>
-        <th>Preço</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody id="carrinho"></tbody>
-  </table>
-
-  <div class="total">
-    TOTAL: R$ <span id="total">0.00</span>
+<!-- TELA 2: PAGAMENTO -->
+<section class="screen" id="payment">
+  <div class="screen-title">
+    <h1>Finalização da compra</h1>
+    <div class="muted">Selecione a forma de pagamento e confirme a operação.</div>
   </div>
+  <div class="pay-layout">
+    <div class="panel">
+      <div class="panel-head"><h2>Forma de pagamento</h2></div>
+      <div class="pay-options">
+        <button class="pay-option selected" onclick="choosePay('Dinheiro',1)">
+          <b>💵</b>1 · Dinheiro
+        </button>
+        <button class="pay-option" onclick="choosePay('Crédito',2)">
+          <b>💳</b>2 · Crédito
+        </button>
+        <button class="pay-option" onclick="choosePay('Débito',3)">
+          <b>💳</b>3 · Débito
+        </button>
+        <button class="pay-option" onclick="choosePay('PIX',4)">
+          <b>📱</b>4 · PIX
+        </button>
+      </div>
+    </div>
 
-  <h3>💵 Pagamento</h3>
-  <input id="dinheiro" type="number"
-  placeholder="Valor recebido (R$)" step="0.01"
-  oninput="calcularTroco()">
+    <div class="panel">
+      <div class="panel-head"><h2>Dados do pagamento</h2></div>
+      <div class="pay-content">
+        <div class="muted">VALOR TOTAL DA COMPRA</div>
+        <div class="big-value" id="payTotal">R$ 0,00</div>
+        <div id="cashFields">
+          <div class="field">
+            <label>VALOR RECEBIDO EM DINHEIRO</label>
+            <input id="received" type="number" min="0" step="0.01" placeholder="Ex.: 100,00">
+          </div>
+          <div class="change">
+            <div class="muted">TROCO DO CLIENTE</div>
+            <strong id="change">R$ 0,00</strong>
+          </div>
+        </div>
+        <div id="otherFields" style="display:none">
+          <div class="change">
+            <div class="muted">FORMA SELECIONADA</div>
+            <strong id="otherName">PIX</strong>
+            <p class="muted">Pagamento simulado para brincadeira.</p>
+          </div>
+        </div>
+        <button class="primary" style="width:100%;padding:15px" onclick="confirmPayment()">F9 · CONFIRMAR PAGAMENTO</button>
+        <button class="secondary" style="width:100%;margin-top:9px" onclick="showScreen('sale')">ESC · VOLTAR À VENDA</button>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <p>Troco: <strong>R$ <span id="troco">0.00</span></strong></p>
-
-  <button class="finalizar" onclick="finalizar()">
-    FINALIZAR COMPRA
-  </button>
-
-  <button onclick="limpar()" style="margin-top:10px;background:#777;width:100%">
-    CANCELAR COMPRA
-  </button>
+<!-- TELA 3: FINALIZADO -->
+<section class="screen" id="finished">
+  <div class="finish-wrap panel">
+    <div class="success">
+      <div class="check">✓</div>
+      <h1>Compra finalizada!</h1>
+      <p>Pagamento registrado com sucesso.</p>
+    </div>
+    <div id="receipt" class="receipt">
+      <h3>MERCADO MAIS</h3>
+      <p>OBRIGADO PELA PREFERÊNCIA!<br>CUPOM NÃO FISCAL · SIMULAÇÃO</p>
+      <hr>
+      <div id="receiptItems"></div>
+      <hr>
+      <div class="receipt-line"><b>TOTAL</b><b id="receiptTotal"></b></div>
+      <div class="receipt-line"><span>Pagamento</span><span id="receiptMethod"></span></div>
+      <div class="receipt-line"><span>Recebido</span><span id="receiptReceived"></span></div>
+      <div class="receipt-line"><b>Troco</b><b id="receiptChange"></b></div>
+      <hr>
+      <p>VOLTE SEMPRE! ❤️<br>ESTE DOCUMENTO NÃO É FISCAL</p>
+    </div>
+    <div class="finish-actions">
+      <button class="secondary" onclick="window.print()">🖨 IMPRIMIR</button>
+      <button class="primary" onclick="newSale()">NOVA VENDA ↻</button>
+    </div>
+    <div class="muted" style="text-align:center;padding:0 15px 18px">
+      Pressione ENTER para iniciar a próxima compra.
+    </div>
+  </div>
 </section>
 
 </main>
 
+<!-- CONSULTA DE PRODUTOS -->
+<div class="modal-bg" id="catalogModal">
+  <div class="modal">
+    <h2>Consultar produtos</h2>
+    <input id="catalogSearch" placeholder="Digite o nome do produto..." oninput="filterCatalog()">
+    <div id="catalogList" class="catalog"></div>
+    <button class="secondary" style="width:100%" onclick="closeCatalog()">ESC · FECHAR</button>
+  </div>
+</div>
+
+<!-- QUANTIDADE -->
+<div class="modal-bg" id="quantityModal">
+  <div class="modal">
+    <h2>Alterar quantidade</h2>
+    <p class="muted">Digite o código do produto e a quantidade desejada.</p>
+    <input id="quantityCode" placeholder="Código do produto">
+    <input id="quantityValue" type="number" min="1" placeholder="Quantidade">
+    <button class="primary" style="width:100%;margin-top:8px" onclick="applyQuantity()">CONFIRMAR</button>
+    <button class="secondary" style="width:100%;margin-top:8px" onclick="closeQuantity()">CANCELAR</button>
+  </div>
+</div>
+
+<div class="notice" id="notice"></div>
+
 <script>
-let produtos = [
- {nome:"Arroz 5kg", preco:25.90, codigo:"1001"},
- {nome:"Feijão 1kg", preco:8.50, codigo:"1002"},
- {nome:"Leite 1L", preco:5.20, codigo:"1003"},
- {nome:"Óleo 900ml", preco:7.90, codigo:"1004"},
- {nome:"Açúcar 1kg", preco:4.50, codigo:"1005"},
- {nome:"Macarrão", preco:4.99, codigo:"1006"},
- {nome:"Refrigerante", preco:8.00, codigo:"1007"},
- {nome:"Chocolate", preco:6.50, codigo:"1008"}
+// CATÁLOGO DE PRODUTOS
+let products = [
+ {code:"1001",name:"Arroz Tipo 1 - 5kg",price:25.90},
+ {code:"1002",name:"Feijão Carioca - 1kg",price:8.50},
+ {code:"1003",name:"Leite Integral - 1L",price:5.20},
+ {code:"1004",name:"Óleo de Soja - 900ml",price:7.90},
+ {code:"1005",name:"Açúcar Refinado - 1kg",price:4.50},
+ {code:"1006",name:"Macarrão Espaguete",price:4.99},
+ {code:"1007",name:"Refrigerante Cola - 2L",price:9.50},
+ {code:"1008",name:"Chocolate ao Leite",price:6.50},
+ {code:"1009",name:"Pão de Forma",price:8.90},
+ {code:"1010",name:"Café Torrado - 500g",price:18.90},
+ {code:"1011",name:"Manteiga - 200g",price:11.90},
+ {code:"1012",name:"Detergente - 500ml",price:2.79},
+ {code:"1013",name:"Sabonete",price:3.50},
+ {code:"1014",name:"Papel Higiênico - 12un",price:18.90},
+ {code:"1015",name:"Biscoito Recheado",price:3.99},
+ {code:"1016",name:"Batata Palha",price:8.99},
+ {code:"1017",name:"Suco de Uva - 1L",price:9.90},
+ {code:"1018",name:"Água Mineral - 1,5L",price:3.50},
+ {code:"1019",name:"Queijo Mussarela - 200g",price:12.90},
+ {code:"1020",name:"Presunto - 200g",price:9.90}
 ];
 
-let carrinho = [];
+let cart=[];
+let saleNumber=1;
+let payment="Dinheiro";
+let paymentKey=1;
+let lastReceipt=null;
 
-function moeda(valor) {
- return valor.toFixed(2).replace(".", ",");
+const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const total=()=>cart.reduce((s,p)=>s+p.price*p.qty,0);
+const itemQty=()=>cart.reduce((s,p)=>s+p.qty,0);
+
+function beep(type="scan"){
+ try{
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.type="sine";
+  osc.frequency.value=type==="success"?880:type==="error"?180:650;
+  gain.gain.setValueAtTime(.12,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16);
+  osc.start();osc.stop(ctx.currentTime+.17);
+  setTimeout(()=>ctx.close(),300);
+ }catch(e){}
 }
 
-function mostrarProdutos(lista = produtos) {
- let area = document.getElementById("produtos");
- area.innerHTML = "";
+function notify(msg,type="scan"){
+ const el=document.getElementById("notice");
+ el.textContent=msg;el.classList.add("show");
+ beep(type);
+ setTimeout(()=>el.classList.remove("show"),1900);
+}
 
- lista.forEach(p => {
-  let div = document.createElement("div");
-  div.className = "produto";
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="sale")setTimeout(()=>document.getElementById("scan").focus(),100);
+}
 
-  let nome = document.createElement("strong");
-  nome.textContent = p.nome;
+function render(){
+ const body=document.getElementById("items");
+ body.innerHTML="";
+ if(!cart.length){
+  body.innerHTML='<tr><td colspan="5" class="empty"><strong>Nenhum produto registrado</strong>Aguardando leitura do primeiro item...</td></tr>';
+ }
+ cart.forEach(p=>{
+  const tr=document.createElement("tr");
+  [p.code,p.name,p.qty,money(p.price),money(p.price*p.qty)].forEach((v,i)=>{
+   const td=document.createElement("td");
+   td.textContent=v;
+   if(i===2)td.className="center";
+   if(i>=3)td.className="right";
+   tr.appendChild(td);
+  });
+  body.appendChild(tr);
+ });
+ document.getElementById("total").textContent=money(total());
+ document.getElementById("subtotal").textContent=money(total());
+ document.getElementById("qty").textContent=itemQty();
+ document.getElementById("itemCount").textContent=itemQty()+" itens";
+ document.getElementById("saleNumber").textContent="VENDA Nº "+String(saleNumber).padStart(4,"0");
+}
 
-  let preco = document.createElement("p");
-  preco.textContent = "R$ " + moeda(p.preco);
+function addByCode(){
+ const input=document.getElementById("scan");
+ const code=input.value.trim();
+ if(!code)return;
+ const p=products.find(x=>x.code===code);
+ if(!p){notify("Produto não encontrado: "+code,"error");input.select();return;}
+ const item=cart.find(x=>x.code===code);
+ if(item)item.qty++;
+ else cart.push({...p,qty:1});
+ render();
+ notify("✓ "+p.name+" registrado");
+ input.value="";
+ input.focus();
+}
 
-  let botao = document.createElement("button");
-  botao.textContent = "Adicionar +";
-  botao.onclick = () => adicionar(p.codigo);
-
-  div.append(nome, preco, botao);
-  area.appendChild(div);
+function openCatalog(){
+ document.getElementById("catalogModal").classList.add("show");
+ document.getElementById("catalogSearch").value="";
+ filterCatalog();
+ document.getElementById("catalogSearch").focus();
+}
+function closeCatalog(){
+ document.getElementById("catalogModal").classList.remove("show");
+ document.getElementById("scan").focus();
+}
+function filterCatalog(){
+ const term=document.getElementById("catalogSearch").value.toLowerCase();
+ const area=document.getElementById("catalogList");
+ area.innerHTML="";
+ products.filter(p=>p.name.toLowerCase().includes(term)||p.code.includes(term))
+ .forEach(p=>{
+  const b=document.createElement("button");
+  const strong=document.createElement("strong");
+  strong.textContent=p.name;
+  const small=document.createElement("small");
+  small.textContent=p.code+" · "+money(p.price);
+  b.append(strong,small);
+  b.onclick=()=>{addProduct(p);};
+  area.appendChild(b);
  });
 }
-
-function filtrar() {
- let termo = document.getElementById("busca").value.toLowerCase();
-
- mostrarProdutos(produtos.filter(p =>
-  p.nome.toLowerCase().includes(termo) ||
-  p.codigo.includes(termo)
- ));
+function addProduct(p){
+ const item=cart.find(x=>x.code===p.code);
+ if(item)item.qty++;
+ else cart.push({...p,qty:1});
+ render();notify(p.name+" adicionado");
+ closeCatalog();
+}
+function changeQuantity(){
+ if(!cart.length){notify("Nenhum produto na compra","error");return;}
+ document.getElementById("quantityModal").classList.add("show");
+ document.getElementById("quantityCode").focus();
+}
+function closeQuantity(){
+ document.getElementById("quantityModal").classList.remove("show");
+ document.getElementById("scan").focus();
+}
+function applyQuantity(){
+ const code=document.getElementById("quantityCode").value.trim();
+ const qty=Number(document.getElementById("quantityValue").value);
+ const item=cart.find(x=>x.code===code);
+ if(!item||!Number.isInteger(qty)||qty<1){notify("Confira o código e a quantidade","error");return;}
+ item.qty=qty;render();closeQuantity();notify("Quantidade atualizada","success");
+}
+function cancelSale(){
+ if(!cart.length){notify("Não existe venda para cancelar","error");return;}
+ if(!confirm("Deseja cancelar toda a compra?"))return;
+ cart=[];render();notify("Venda cancelada","error");
 }
 
-function cadastrar() {
- let nome = document.getElementById("nome").value.trim();
- let preco = Number(document.getElementById("preco").value);
- let codigo = document.getElementById("codigo").value.trim();
+function goPayment(){
+ if(!cart.length){notify("Adicione produtos antes de pagar","error");return;}
+ document.getElementById("payTotal").textContent=money(total());
+ document.getElementById("received").value="";
+ document.getElementById("change").textContent=money(0);
+ choosePay("Dinheiro",1);
+ showScreen("payment");
+ if(payment==="Dinheiro")document.getElementById("received").focus();
+}
+function choosePay(name,key){
+ payment=name;paymentKey=key;
+ document.querySelectorAll(".pay-option").forEach((b,i)=>b.classList.toggle("selected",i===key-1));
+ const cash=key===1;
+ document.getElementById("cashFields").style.display=cash?"block":"none";
+ document.getElementById("otherFields").style.display=cash?"none":"block";
+ document.getElementById("otherName").textContent=name;
+ if(cash)document.getElementById("received").focus();
+}
+function updateChange(){
+ const received=Number(document.getElementById("received").value)||0;
+ const change=received-total();
+ document.getElementById("change").textContent=money(Math.max(0,change));
+}
+document.getElementById("received").addEventListener("input",updateChange);
 
- if (!nome || !codigo || !Number.isFinite(preco) || preco <= 0) {
-  alert("Preencha todos os campos corretamente!");
-  return;
+function confirmPayment(){
+ const amount=total();
+ let received=amount,change=0;
+ if(payment==="Dinheiro"){
+  received=Number(document.getElementById("received").value);
+  if(!Number.isFinite(received)||received<amount){
+   notify("Valor recebido insuficiente!","error");
+   document.getElementById("received").focus();return;
+  }
+  change=received-amount;
  }
-
- if (produtos.some(p => p.codigo === codigo)) {
-  alert("Esse código já existe!");
-  return;
- }
-
- produtos.push({nome, preco, codigo});
-
- document.getElementById("nome").value = "";
- document.getElementById("preco").value = "";
- document.getElementById("codigo").value = "";
-
- mostrarProdutos();
- alert("Produto cadastrado!");
+ beep("success");
+ lastReceipt={
+  items:cart.map(p=>({...p})),total:amount,
+  payment,received,change,number:saleNumber
+ };
+ renderReceipt();
+ showScreen("finished");
 }
 
-function adicionar(codigo) {
- let p = produtos.find(x => x.codigo === codigo);
-
- if (!p) {
-  alert("Produto não encontrado!");
-  return;
- }
-
- let item = carrinho.find(x => x.codigo === codigo);
-
- if (item) {
-  item.quantidade++;
- } else {
-  carrinho.push({...p, quantidade:1});
- }
-
- atualizar();
-}
-
-function adicionarCodigo() {
- let codigo = document.getElementById("codigoCompra").value.trim();
-
- if (!codigo) return;
-
- adicionar(codigo);
- document.getElementById("codigoCompra").value = "";
-}
-
-function atualizar() {
- let area = document.getElementById("carrinho");
- area.innerHTML = "";
-
- carrinho.forEach((p, i) => {
-  let linha = document.createElement("tr");
-
-  let nome = document.createElement("td");
-  nome.textContent = p.nome;
-
-  let quantidade = document.createElement("td");
-  quantidade.textContent = p.quantidade;
-
-  let preco = document.createElement("td");
-  preco.textContent = "R$ " + moeda(p.preco * p.quantidade);
-
-  let acao = document.createElement("td");
-  let botao = document.createElement("button");
-  botao.className = "remover";
-  botao.textContent = "X";
-  botao.onclick = () => {
-   carrinho.splice(i, 1);
-   atualizar();
-  };
-
-  acao.appendChild(botao);
-  linha.append(nome, quantidade, preco, acao);
-  area.appendChild(linha);
+function renderReceipt(){
+ const r=lastReceipt;
+ const area=document.getElementById("receiptItems");
+ area.innerHTML="";
+ r.items.forEach(p=>{
+  const line=document.createElement("div");
+  line.className="receipt-line";
+  const left=document.createElement("span");
+  left.textContent=p.qty+" x "+p.name;
+  const right=document.createElement("b");
+  right.textContent=money(p.price*p.qty);
+  line.append(left,right);
+  area.appendChild(line);
  });
-
- let total = carrinho.reduce((s,p) => s + p.preco*p.quantidade, 0);
-
- document.getElementById("total").textContent = moeda(total);
- calcularTroco();
+ document.getElementById("receiptTotal").textContent=money(r.total);
+ document.getElementById("receiptMethod").textContent=r.payment;
+ document.getElementById("receiptReceived").textContent=money(r.received);
+ document.getElementById("receiptChange").textContent=money(r.change);
+}
+function newSale(){
+ cart=[];saleNumber++;render();showScreen("sale");beep("success");
 }
 
-function calcularTroco() {
- let total = carrinho.reduce((s,p) => s + p.preco*p.quantidade, 0);
- let recebido = Number(document.getElementById("dinheiro").value);
- let troco = recebido - total;
-
- document.getElementById("troco").textContent =
-  moeda(Math.max(0, troco));
-}
-
-function finalizar() {
- if (carrinho.length === 0) {
-  alert("O carrinho está vazio!");
+// TECLADO: atalhos globais
+document.addEventListener("keydown",e=>{
+ const catalogOpen=document.getElementById("catalogModal").classList.contains("show");
+ const quantityOpen=document.getElementById("quantityModal").classList.contains("show");
+ const active=document.querySelector(".screen.active");
+ if(e.key==="Escape"){
+  if(catalogOpen){closeCatalog();e.preventDefault();return;}
+  if(quantityOpen){closeQuantity();e.preventDefault();return;}
+  if(active.id==="payment"){showScreen("sale");e.preventDefault();return;}
   return;
  }
+ if(catalogOpen||quantityOpen)return;
 
- let total = carrinho.reduce((s,p) => s+p.preco*p.quantidade, 0);
- let recebido = Number(document.getElementById("dinheiro").value);
-
- if (recebido < total) {
-  alert("Dinheiro insuficiente!");
-  return;
+ if(active.id==="sale"){
+  if(e.key==="F2"){e.preventDefault();openCatalog();}
+  if(e.key==="F4"){e.preventDefault();goPayment();}
+  if(e.key==="F6"){e.preventDefault();cancelSale();}
+  if(e.key==="F8"){e.preventDefault();changeQuantity();}
+  if(e.key==="Enter"&&document.activeElement.id==="scan"){
+   e.preventDefault();addByCode();
+  }
  }
-
- let cupom = "       MINI MERCADO\n";
- cupom += "       CUPOM NAO FISCAL\n";
- cupom += "--------------------------\n";
-
- carrinho.forEach(p => {
-  cupom += p.nome + " x" + p.quantidade +
-  " - R$ " + moeda(p.preco*p.quantidade) + "\n";
- });
-
- cupom += "--------------------------\n";
- cupom += "TOTAL: R$ " + moeda(total) + "\n";
- cupom += "RECEBIDO: R$ " + moeda(recebido) + "\n";
- cupom += "TROCO: R$ " + moeda(recebido-total) + "\n";
- cupom += "Obrigado pela compra!";
-
- let janela = window.open("", "_blank");
-
- if (!janela) {
-  alert("Permita a abertura de janelas para imprimir o cupom.");
-  return;
+ if(active.id==="payment"){
+  if(["1","2","3","4"].includes(e.key)&&document.activeElement.id!=="received"){
+   choosePay(["Dinheiro","Crédito","Débito","PIX"][Number(e.key)-1],Number(e.key));
+  }
+  if(e.key==="F9"){e.preventDefault();confirmPayment();}
+  if(e.key==="Enter"&&document.activeElement.id==="received"){
+   e.preventDefault();confirmPayment();
+  }
  }
+ if(active.id==="finished"&&e.key==="Enter"){
+  e.preventDefault();newSale();
+ }
+});
 
- janela.document.write(
-  "<pre style='font:16px monospace'>" +
-  cupom.replace(/&/g,"&amp;").replace(/</g,"&lt;") +
-  "</pre>"
- );
-
- janela.document.close();
- janela.print();
-
- carrinho = [];
- document.getElementById("dinheiro").value = "";
- atualizar();
+// RELÓGIO
+function clock(){
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString("pt-BR");
 }
-
-function limpar() {
- carrinho = [];
- document.getElementById("dinheiro").value = "";
- atualizar();
-}
-
-mostrarProdutos();
+setInterval(clock,1000);clock();
+render();
+document.getElementById("scan").focus();
 </script>
-
 </body>
 </html>
